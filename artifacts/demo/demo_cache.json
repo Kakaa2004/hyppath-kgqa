@@ -1,0 +1,525 @@
+{
+  "mode": "heldout-trace-replay",
+  "mode_label": "离线证据回放 · 真实留出轨迹",
+  "threshold": 0.7018048792808617,
+  "trace_digest": "e1e66855af51a137",
+  "overview": {
+    "test_em": "69.4%",
+    "test_ece": "5.4%",
+    "triples": "133,582",
+    "paths": "6,174"
+  },
+  "reliability": {
+    "n": 360,
+    "accuracy": 0.6944444444444444,
+    "mean_confidence": 0.690709017197634,
+    "ece": 0.05371329062179705,
+    "brier": 0.13550943100280882,
+    "nll": 0.4104742823743376
+  },
+  "examples": [
+    {
+      "qid": "1hop-02241",
+      "hop": 1,
+      "question": "who are the actors in [Circumstance]",
+      "topic": "Circumstance",
+      "title": "单跳：电影到演员",
+      "kind": "演员查询",
+      "answer": [
+        "Nikohl Boosheri",
+        "Reza Sixo Safai",
+        "Sarah Kazemy"
+      ],
+      "confidence": 0.9919862396298764,
+      "threshold": 0.7018048792808617,
+      "decision": "answer",
+      "path": [
+        "starred_actors+"
+      ],
+      "path_formula": "starred_actors+",
+      "path_text": "the actors who starred in the topic entity",
+      "steps": [
+        {
+          "action": "starred_actors+",
+          "label": "查演员",
+          "count": 3,
+          "examples": [
+            "Nikohl Boosheri",
+            "Reza Sixo Safai",
+            "Sarah Kazemy"
+          ]
+        }
+      ],
+      "plans": [
+        [
+          "starred_actors+"
+        ],
+        [
+          "written_by-",
+          "starred_actors+"
+        ],
+        [
+          "directed_by-",
+          "starred_actors+"
+        ]
+      ],
+      "candidates": [
+        {
+          "answers": [
+            "Nikohl Boosheri",
+            "Reza Sixo Safai",
+            "Sarah Kazemy"
+          ],
+          "score": 0.9958518767135713,
+          "support": 4,
+          "top_path": [
+            "starred_actors+"
+          ]
+        },
+        {
+          "answers": [
+            "Maryam Keshavarz"
+          ],
+          "score": 0.38259045232075817,
+          "support": 6,
+          "top_path": [
+            "starred_actors+",
+            "starred_actors-",
+            "directed_by+"
+          ]
+        },
+        {
+          "answers": [
+            "Drama"
+          ],
+          "score": 0.27134159105313965,
+          "support": 4,
+          "top_path": [
+            "starred_actors+",
+            "starred_actors-",
+            "has_genre+"
+          ]
+        }
+      ],
+      "features": {
+        "g_top": 1.8082570718766606,
+        "g_margin": 0.9013578800869079,
+        "sem_top": 0.7235997128486633,
+        "plan_exact_top": 1.0,
+        "sem_runner_gap": 0.06149450778961185,
+        "consensus_top10": 0.4,
+        "log_cardinality": 1.3862943611198906,
+        "num_clusters_log": 1.791759469228055,
+        "raw_posterior": 0.9910753172642912,
+        "support_log": 1.6094379124341003,
+        "path_depth": 1.0,
+        "no_evidence": 0.0,
+        "rerank_score": 0.9958518767135713,
+        "rerank_margin": 0.6132614243928132,
+        "rerank_entropy_top10": 1.4077667026229617,
+        "base_g_selected": 1.7735997128486634,
+        "plan_answer_support_selected": 1.0
+      },
+      "audit": {
+        "gold": [
+          "Reza Sixo Safai",
+          "Sarah Kazemy",
+          "Nikohl Boosheri"
+        ],
+        "exact_match": true,
+        "split": "held-out test"
+      }
+    },
+    {
+      "qid": "2hop-14810",
+      "hop": 2,
+      "question": "who are the actors of the screenwriter [Alison Nisselle]",
+      "topic": "Alison Nisselle",
+      "title": "两跳：编剧到其作品演员",
+      "kind": "语义桥接",
+      "answer": [
+        "Hugo Weaving",
+        "Xavier Samuel"
+      ],
+      "confidence": 0.9868344405295159,
+      "threshold": 0.7018048792808617,
+      "decision": "answer",
+      "path": [
+        "written_by-",
+        "starred_actors+"
+      ],
+      "path_formula": "written_by- → starred_actors+",
+      "path_text": "the actors who starred in the movies written by the topic entity",
+      "steps": [
+        {
+          "action": "written_by-",
+          "label": "查编剧作品",
+          "count": 1,
+          "examples": [
+            "Healing"
+          ]
+        },
+        {
+          "action": "starred_actors+",
+          "label": "查演员",
+          "count": 2,
+          "examples": [
+            "Hugo Weaving",
+            "Xavier Samuel"
+          ]
+        }
+      ],
+      "plans": [
+        [
+          "written_by-",
+          "starred_actors+"
+        ]
+      ],
+      "candidates": [
+        {
+          "answers": [
+            "Hugo Weaving",
+            "Xavier Samuel"
+          ],
+          "score": 0.6788851476989076,
+          "support": 1,
+          "top_path": [
+            "written_by-",
+            "starred_actors+"
+          ]
+        },
+        {
+          "answers": [
+            "Craig Monahan"
+          ],
+          "score": 0.05714586359796461,
+          "support": 2,
+          "top_path": [
+            "written_by-",
+            "written_by+"
+          ]
+        },
+        {
+          "answers": [
+            "Healing"
+          ],
+          "score": 0.037249653415902195,
+          "support": 1,
+          "top_path": [
+            "written_by-"
+          ]
+        }
+      ],
+      "features": {
+        "g_top": 1.6300364232063294,
+        "g_margin": 0.8184988474845887,
+        "sem_top": 0.5800364232063293,
+        "plan_exact_top": 1.0,
+        "sem_runner_gap": 0.02849884748458864,
+        "consensus_top10": 0.1,
+        "log_cardinality": 1.0986122886681098,
+        "num_clusters_log": 2.3978952727983707,
+        "raw_posterior": 0.9773464605375062,
+        "support_log": 0.6931471805599453,
+        "path_depth": 2.0,
+        "no_evidence": 0.0,
+        "rerank_score": 0.6788851476989076,
+        "rerank_margin": 0.621739284100943,
+        "rerank_entropy_top10": 0.7166479888831132,
+        "base_g_selected": 1.6300364232063294,
+        "plan_answer_support_selected": 1.0
+      },
+      "audit": {
+        "gold": [
+          "Hugo Weaving",
+          "Xavier Samuel"
+        ],
+        "exact_match": true,
+        "split": "held-out test"
+      }
+    },
+    {
+      "qid": "3hop-12102",
+      "hop": 3,
+      "question": "what are the primary languages in the films directed by the director of [The Last King of Scotland]",
+      "topic": "The Last King of Scotland",
+      "title": "三跳：导演的导演到影片语言",
+      "kind": "组合推理",
+      "answer": [
+        "English"
+      ],
+      "confidence": 0.9423741303440987,
+      "threshold": 0.7018048792808617,
+      "decision": "answer",
+      "path": [
+        "directed_by+",
+        "directed_by-",
+        "in_language+"
+      ],
+      "path_formula": "directed_by+ → directed_by- → in_language+",
+      "path_text": "the language of the movies directed by the director of the topic entity",
+      "steps": [
+        {
+          "action": "directed_by+",
+          "label": "查导演",
+          "count": 1,
+          "examples": [
+            "Kevin Macdonald"
+          ]
+        },
+        {
+          "action": "directed_by-",
+          "label": "查导演作品",
+          "count": 5,
+          "examples": [
+            "Black Sea",
+            "How I Live Now",
+            "State of Play"
+          ]
+        },
+        {
+          "action": "in_language+",
+          "label": "查语言",
+          "count": 1,
+          "examples": [
+            "English"
+          ]
+        }
+      ],
+      "plans": [
+        [
+          "directed_by+",
+          "in_language+"
+        ],
+        [
+          "directed_by+",
+          "has_tags+"
+        ],
+        [
+          "directed_by+",
+          "release_year+"
+        ]
+      ],
+      "candidates": [
+        {
+          "answers": [
+            "English"
+          ],
+          "score": 0.2813487040192439,
+          "support": 1,
+          "top_path": [
+            "directed_by+",
+            "directed_by-",
+            "in_language+"
+          ]
+        },
+        {
+          "answers": [
+            "3",
+            "adventure",
+            "ben affleck",
+            "channing tatum",
+            "doctor",
+            "donald sutherland",
+            "drama",
+            "forest whitaker",
+            "helen mirren",
+            "idi amin",
+            "james mcavoy",
+            "jamie bell",
+            "jason bateman",
+            "kevin macdonald",
+            "mistress",
+            "peru",
+            "r",
+            "rachel mcadams",
+            "robin wright penn",
+            "russell crowe",
+            "saoirse ronan",
+            "sea",
+            "survival",
+            "uganda"
+          ],
+          "score": 0.07199672650670871,
+          "support": 1,
+          "top_path": [
+            "directed_by+",
+            "directed_by-",
+            "has_tags+"
+          ]
+        },
+        {
+          "answers": [
+            "2003",
+            "2006",
+            "2009",
+            "2011",
+            "2013"
+          ],
+          "score": 0.053870882575796517,
+          "support": 1,
+          "top_path": [
+            "directed_by+",
+            "directed_by-",
+            "release_year+"
+          ]
+        }
+      ],
+      "features": {
+        "g_top": 0.9278726696968078,
+        "g_margin": 0.08936280012130737,
+        "sem_top": 0.6678726696968078,
+        "plan_exact_top": 0.0,
+        "sem_runner_gap": 0.08936280012130737,
+        "consensus_top10": 0.1,
+        "log_cardinality": 0.6931471805599453,
+        "num_clusters_log": 2.6390573296152584,
+        "raw_posterior": 0.24370190867634217,
+        "support_log": 0.6931471805599453,
+        "path_depth": 3.0,
+        "no_evidence": 0.0,
+        "rerank_score": 0.2813487040192439,
+        "rerank_margin": 0.20935197751253518,
+        "rerank_entropy_top10": 1.132037037444516,
+        "base_g_selected": 0.9278726696968078,
+        "plan_answer_support_selected": 0.0
+      },
+      "audit": {
+        "gold": [
+          "English"
+        ],
+        "exact_match": true,
+        "split": "held-out test"
+      }
+    },
+    {
+      "qid": "3hop-13779",
+      "hop": 3,
+      "question": "the movies written by the screenwriter of [Jack-Jack Attack] were directed by who",
+      "topic": "Jack-Jack Attack",
+      "title": "三跳：不确定时主动拒答",
+      "kind": "选择性拒答",
+      "answer": [
+        "Ratatouille",
+        "The Incredibles",
+        "The Iron Giant"
+      ],
+      "confidence": 0.09448588981401343,
+      "threshold": 0.7018048792808617,
+      "decision": "abstain",
+      "path": [
+        "written_by+",
+        "directed_by-"
+      ],
+      "path_formula": "written_by+ → directed_by-",
+      "path_text": "the movies directed by the screenwriter of the topic entity",
+      "steps": [
+        {
+          "action": "written_by+",
+          "label": "查编剧",
+          "count": 1,
+          "examples": [
+            "Brad Bird"
+          ]
+        },
+        {
+          "action": "directed_by-",
+          "label": "查导演作品",
+          "count": 3,
+          "examples": [
+            "Ratatouille",
+            "The Incredibles",
+            "The Iron Giant"
+          ]
+        }
+      ],
+      "plans": [
+        [
+          "written_by+",
+          "directed_by-"
+        ]
+      ],
+      "candidates": [
+        {
+          "answers": [
+            "Ratatouille",
+            "The Incredibles",
+            "The Iron Giant"
+          ],
+          "score": 0.3641802513377305,
+          "support": 4,
+          "top_path": [
+            "written_by+",
+            "directed_by-"
+          ]
+        },
+        {
+          "answers": [
+            "Brad Bird",
+            "Jan Pinkava"
+          ],
+          "score": 0.21370775838995884,
+          "support": 3,
+          "top_path": [
+            "written_by+",
+            "directed_by-",
+            "directed_by+"
+          ]
+        },
+        {
+          "answers": [
+            "Animation",
+            "Comedy",
+            "Short"
+          ],
+          "score": 0.173994849958424,
+          "support": 3,
+          "top_path": [
+            "written_by+",
+            "directed_by-",
+            "has_genre+"
+          ]
+        }
+      ],
+      "features": {
+        "g_top": 1.7117053960801518,
+        "g_margin": 0.807467196388321,
+        "sem_top": 0.6270480370521545,
+        "plan_exact_top": 1.0,
+        "sem_runner_gap": 0.010275144577026385,
+        "consensus_top10": 0.2,
+        "log_cardinality": 1.3862943611198906,
+        "num_clusters_log": 2.8903717578961645,
+        "raw_posterior": 0.9674883228031544,
+        "support_log": 1.6094379124341003,
+        "path_depth": 2.0,
+        "no_evidence": 0.0,
+        "rerank_score": 0.3641802513377305,
+        "rerank_margin": 0.15047249294777168,
+        "rerank_entropy_top10": 2.439264878612738,
+        "base_g_selected": 1.6770480370521545,
+        "plan_answer_support_selected": 1.0
+      },
+      "audit": {
+        "gold": [
+          "Brad Bird",
+          "Jan Pinkava"
+        ],
+        "exact_match": false,
+        "split": "held-out test"
+      }
+    }
+  ],
+  "provenance": {
+    "traces": "artifacts/runs/final/test_hyb_full_calibrated.jsonl",
+    "sha256_16": "e1e66855af51a137",
+    "n_test": 360,
+    "selected": [
+      "1hop-02241",
+      "2hop-14810",
+      "3hop-12102",
+      "3hop-13779"
+    ],
+    "note": "UI replays persisted held-out traces from the complete pipeline, not live GPU generation."
+  }
+}

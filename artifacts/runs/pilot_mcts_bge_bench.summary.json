@@ -1,0 +1,19 @@
+{
+  "n": 3,
+  "em": 0.0,
+  "f1": 0.0050721817252142405,
+  "coverage": 1.0,
+  "split": "pilot",
+  "method": "mcts_bge",
+  "per_hop": {
+    "1": {
+      "n": 3,
+      "em": 0.0,
+      "f1": 0.0050721817252142405,
+      "coverage": 1.0
+    }
+  },
+  "abstention_rate": 0.0,
+  "avg_candidates": 17.0,
+  "candidate_exact_recall": 1.0
+}

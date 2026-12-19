@@ -1,0 +1,9 @@
+# Core inference and evaluation (Python >= 3.10; tested on Python 3.12 / CUDA)
+numpy>=1.26
+torch>=2.2
+transformers==4.51.3
+accelerate==1.6.0
+safetensors>=0.4
+sentencepiece>=0.2
+protobuf>=4.25
+huggingface_hub==0.31.4

@@ -1,0 +1,17 @@
+{
+  "num_templates": 6174,
+  "num_questions": 648,
+  "embedding_dim": 384,
+  "score_shape": [
+    648,
+    6174
+  ],
+  "score_min": 0.24913282692432404,
+  "score_max": 0.8068936467170715,
+  "elapsed_sec": 1.45,
+  "model_dir": "/root/hyppath_cache/models/bge-small-en-v1.5",
+  "template_phrase_examples": {
+    "directed_by+": "the director of the topic entity",
+    "directed_by-+has_genre+": "the genres of the movies directed by the topic entity"
+  }
+}

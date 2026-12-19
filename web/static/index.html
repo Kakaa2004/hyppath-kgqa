@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HybPath · 可验证的知识图谱多跳问答</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230c4348'/%3E%3Cpath d='M9 32C15 32 15 14 23 14s7 18 14 18' fill='none' stroke='%239ce9cb' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='32' r='3.5' fill='%239ce9cb'/%3E%3Ccircle cx='23' cy='14' r='3.5' fill='%239ce9cb'/%3E%3Ccircle cx='37' cy='32' r='3.5' fill='%239ce9cb'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 46 46" fill="none"><path d="M9 32C15 32 15 14 23 14s7 18 14 18" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><circle cx="9" cy="32" r="4" fill="currentColor"/><circle cx="23" cy="14" r="4" fill="currentColor"/><circle cx="37" cy="32" r="4" fill="currentColor"/></svg>
+        </div>
+        <div><div class="brand-name">HybPath<span>.</span></div><div class="brand-sub">VERIFIABLE MULTI-HOP KGQA</div></div>
+      </div>
+      <div class="top-meta">
+        <span class="top-tag">人工智能 · 课程项目</span>
+        <span class="top-line"></span>
+        <span>华南农业大学 · 2026</span>
+        <span id="mode-pill" class="mode-pill"><i></i>连接中</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="kicker"><span></span> SEMANTIC-GUIDED HEURISTIC EVOLUTIONARY SEARCH</div>
+        <h1>让多跳推理<br><em>可搜索、可验证、可校准。</em></h1>
+      </div>
+      <div class="hero-side">
+        <p>大模型负责提出路径假设，语义编码器提供搜索势能；<br>蒙特卡洛树与遗传算法协同探索，知识图谱逐条执行验证。</p>
+        <div class="hero-stats">
+          <div><b id="stat-triples">133,582</b><span>KG 三元组</span></div>
+          <div><b id="stat-paths">6,174</b><span>候选路径模板</span></div>
+          <div><b id="stat-em">—</b><span>留出测试 EM</span></div>
+          <div><b id="stat-ece">—</b><span>校准后 ECE</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="control-card">
+        <div class="card-head"><span class="index">01</span><h2>输入问题</h2><span class="head-tail">QUERY</span></div>
+        <div class="query-box">
+          <textarea id="question" spellcheck="false" rows="3" aria-label="英文自然语言问题"></textarea>
+          <div class="query-foot"><span>[ 方括号 ] 内为主题实体</span><span id="hop-indicator">— hop</span></div>
+        </div>
+        <div class="label-row"><span>示例轨迹</span><small>点击切换 · 均来自留出测试集</small></div>
+        <div class="example-list" id="example-list"></div>
+        <button class="run-button" id="run-button">
+          <span class="run-icon">⌁</span><span class="run-text">运行混合推理</span><span class="run-arrow">→</span>
+        </button>
+        <div class="control-note"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 12l2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>答案只来自 KG 可执行证据；低置信时系统主动建议拒答。</span></div>
+      </section>
+
+      <section class="result-card" id="result-card">
+        <div class="result-glow"></div>
+        <div class="card-head dark"><span class="index light">02</span><h2>证据化答案</h2><span class="head-tail">GROUNDED RESULT</span><span class="decision-badge" id="decision-badge">等待运行</span></div>
+        <div class="answer-top">
+          <div class="answer-main">
+            <div class="micro-label" id="answer-micro">VERIFIED ANSWER</div>
+            <div class="answer-heading" id="answer-heading">等待问题</div>
+            <div class="answer-chips" id="answer-chips"></div>
+          </div>
+          <div class="confidence-wrap">
+            <div class="confidence-ring" id="confidence-ring"><div class="ring-inner"><b id="confidence-value">—</b><span>校准置信度</span></div></div>
+            <div class="threshold-note">回答置信阈值 <b id="threshold-note">—</b></div>
+          </div>
+        </div>
+
+        <div class="dark-divider"></div>
+
+        <div class="path-section">
+          <div class="section-heading"><div><span class="section-no">A</span><h3>证据路径</h3></div><span class="path-formula" id="path-formula">action sequence</span></div>
+          <div class="path-flow" id="path-flow"></div>
+          <div class="path-caption" id="path-caption"></div>
+        </div>
+
+        <div class="dark-divider"></div>
+
+        <div class="analysis-grid">
+          <div class="subpanel">
+            <div class="section-heading compact"><div><span class="section-no">B</span><h3>假设排序</h3></div><small>独立校准正确率</small></div>
+            <div class="candidate-bars" id="candidate-bars"></div>
+          </div>
+          <div class="subpanel">
+            <div class="section-heading compact"><div><span class="section-no">C</span><h3>大模型路径提案</h3></div><small>Qwen2.5-3B</small></div>
+            <div class="plan-list" id="plan-list"></div>
+            <div class="plan-foot" id="plan-foot"></div>
+          </div>
+        </div>
+        <div class="trace-stamp" id="trace-stamp">AUDITABLE TRACE</div>
+      </section>
+    </main>
+
+    <footer class="pagefoot">
+      <div><span class="foot-dot"></span><b>神经符号协同</b> · LLM 提出假设 <i>→</i> BGE 语义势能 <i>→</i> MCTS / GA 搜索 <i>→</i> KG 执行验证 <i>→</i> 小样本校准</div>
+      <span class="foot-right" id="foot-right">HYBPATH · RESEARCH DEMO</span>
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

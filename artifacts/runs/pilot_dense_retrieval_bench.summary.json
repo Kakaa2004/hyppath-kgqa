@@ -1,0 +1,19 @@
+{
+  "n": 3,
+  "em": 0.6666666666666666,
+  "f1": 0.7083333333333334,
+  "coverage": 1.0,
+  "split": "pilot",
+  "method": "dense_retrieval",
+  "per_hop": {
+    "1": {
+      "n": 3,
+      "em": 0.6666666666666666,
+      "f1": 0.7083333333333334,
+      "coverage": 1.0
+    }
+  },
+  "abstention_rate": 0.0,
+  "avg_candidates": 1.0,
+  "candidate_exact_recall": 0.0
+}

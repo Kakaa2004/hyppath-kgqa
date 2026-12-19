@@ -1,0 +1,17 @@
+{
+  "model_dir": "/root/hyppath_cache/models/Qwen2.5-3B-Instruct",
+  "split": [
+    "pilot"
+  ],
+  "n": 18,
+  "parsed_ok": 15,
+  "with_at_least_one_valid_plan": 15,
+  "mean_valid_plans": 0.8333333333333334,
+  "elapsed_sec": 3.81,
+  "prompt_version": "graph_profile_v2",
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 180,
+    "batch_size": 6
+  }
+}

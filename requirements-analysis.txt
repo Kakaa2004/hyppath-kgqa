@@ -1,0 +1,7 @@
+-r requirements.txt
+# Needed to regenerate paper figures and screenshots
+matplotlib>=3.8
+Pillow>=10
+# Optional: browser recording of the real frontend, and MP4 muxing
+playwright>=1.50
+imageio-ffmpeg>=0.6

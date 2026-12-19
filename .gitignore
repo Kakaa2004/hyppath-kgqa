@@ -1,0 +1,36 @@
+# local environments / caches
+.deps/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# downloaded models, credentials, local scratch
+downloads/
+*.token
+*.key
+.env
+
+# local verification and recording intermediates
+artifacts/tmp/
+artifacts/pw-browsers/
+artifacts/paper_review/
+artifacts/lo_profile/
+artifacts/runs_diag/
+artifacts/runs_legacy/
+artifacts/calibration_legacy/
+artifacts/*.log
+artifacts/*.pid
+artifacts/*.tar.gz
+artifacts/manifest_v1_cal120.json
+artifacts/video/raw/
+artifacts/video/test/
+artifacts/video/narration/
+artifacts/video/hyppath_demo_raw.webm
+artifacts/video/hyppath_narration_timeline.wav
+artifacts/video/record.log
+artifacts/reports/final_results_pretty.txt
+paper/_*

@@ -1,0 +1,37 @@
+{
+  "url": "http://127.0.0.1:8765",
+  "mode": "offline evidence replay of real held-out traces",
+  "fps": 25,
+  "width": 1440,
+  "height": 900,
+  "raw_video_duration": 52.56,
+  "final_video_duration": 52.56,
+  "voice_starts": [
+    0.7,
+    8.85891156462585,
+    17.639229024943308,
+    24.232653061224486,
+    30.398367346938773,
+    38.54290249433107,
+    43.85065759637189
+  ],
+  "voice_durations": [
+    7.63891156462585,
+    8.260317460317461,
+    6.073424036281179,
+    5.645714285714286,
+    7.62453514739229,
+    4.7877551020408164,
+    5.979047619047619
+  ],
+  "captions": [
+    "HybPath-KGQA｜语义引导、可验证的知识图谱多跳问答",
+    "Qwen 提议 · BGE 语义先验 · MCTS × GA 混合搜索 · KG 执行验证",
+    "① 单跳：starred_actors+ → KG 返回 3 个答案，置信度 99%",
+    "② 两跳：written_by− → starred_actors+，置信度 99%",
+    "③ 三跳：模型只提两步，混合搜索补全三步证据路径，置信度 94%",
+    "④ 选择性回答：置信度低于 70% 阈值 → 建议拒答",
+    "提议 → 发现 → 验证 → 校准｜HybPath-KGQA"
+  ],
+  "output": "artifacts\\video\\HybPath_DEMO.mp4"
+}
