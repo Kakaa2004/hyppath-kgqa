@@ -21,6 +21,8 @@ HybPath 把多跳知识图谱问答写成一个在关系动作序列上的受限
 | 方法总览 | [`artifacts/figures/fig1_architecture.png`](artifacts/figures/fig1_architecture.png) |
 | 完整数值结果 | [`artifacts/reports/final_results.json`](artifacts/reports/final_results.json) |
 
+按课程要求命名的提交副本（学号_姓名_论文名，`.pdf` / `.doc` / `.docx`）及同名演示视频位于 [`submission/`](submission/)。
+
 ![HybPath 前端：证据化答案界面](artifacts/screenshots/ui_1.png)
 
 演示视频展示的是**真实前端 + 真实后端 + 离线证据回放**：后端读取 held-out 测试题上的完整推理轨迹，逐题展示证据路径、候选重排、原始 LLM 提案和拒答状态。视频包含 1-hop、2-hop、3-hop 成功案例与一个低置信度拒答案例。它不冒称实时 GPU 推理；在线推理脚本见第 5 节。
